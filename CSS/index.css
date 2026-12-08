@@ -142,6 +142,10 @@ footer,
     letter-spacing: 0.2px;
 }
 
+.role-highlight {
+    margin: 8px 0 14px;
+}
+
 .contact-bar {
     display: flex;
     flex-wrap: wrap;
