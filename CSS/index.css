@@ -133,17 +133,65 @@ footer,
     display: inline-block;
     margin: 0 auto 24px;
     padding: 8px 14px;
+    position: relative;
+    overflow: hidden;
     border-radius: 999px;
     border: 1px solid rgba(147, 197, 253, 0.45);
-    background: rgba(15, 23, 42, 0.35);
+    background: linear-gradient(120deg, rgba(15, 23, 42, 0.52), rgba(30, 58, 95, 0.46));
     color: #dbeafe;
     font-size: 0.86rem;
     font-weight: 600;
     letter-spacing: 0.2px;
+    box-shadow: 0 0 0 0 rgba(147, 197, 253, 0.28);
+    transform: translateZ(0);
+    animation: highlightPulse 3.2s ease-in-out infinite;
+}
+
+.hero-highlight::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-130%);
+    background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.2) 45%, transparent 70%);
+    animation: highlightSweep 5.2s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.hero-highlight:hover,
+.hero-highlight:focus-visible {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px -12px rgba(147, 197, 253, 0.78);
 }
 
 .role-highlight {
     margin: 8px 0 14px;
+}
+
+@keyframes highlightPulse {
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(147, 197, 253, 0.2);
+    }
+    50% {
+        box-shadow: 0 0 0 6px rgba(147, 197, 253, 0.06);
+    }
+}
+
+@keyframes highlightSweep {
+    0%,
+    65% {
+        transform: translateX(-130%);
+    }
+    100% {
+        transform: translateX(130%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-highlight,
+    .hero-highlight::before {
+        animation: none;
+    }
 }
 
 .contact-bar {
